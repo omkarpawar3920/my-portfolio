@@ -1,146 +1,252 @@
 
-// =========================================
-// OMKAR PAWAR - PORTFOLIO JAVASCRIPT
-// =========================================
+/* =====================================
+   OMKAR PAWAR - PORTFOLIO JAVASCRIPT
+===================================== */
 
-// 1. MOBILE NAVIGATION
+document.addEventListener("DOMContentLoaded", function () {
 
-const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
-const navigationLinks = document.querySelectorAll(".nav-link");
+    // =================================
+    // 1. LIGHT / DARK THEME
+    // =================================
 
-menuToggle.addEventListener("click", () => {
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = document.getElementById("theme-icon");
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
 
-    navLinks.classList.toggle("open");
+    function updateTheme(theme) {
 
-    const isOpen = navLinks.classList.contains("open");
+        document.documentElement.setAttribute("data-theme", theme);
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-    );
+        themeIcon.textContent = theme === "dark" ? "☀" : "☾";
 
-});
+        themeToggle.setAttribute(
+            "aria-label",
+            theme === "dark"
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+        );
 
-// Close menu after clicking a navigation link
+        metaTheme.setAttribute(
+            "content",
+            theme === "dark" ? "#10111b" : "#ffffff"
+        );
 
-navigationLinks.forEach(link => {
+        try {
+            localStorage.setItem("portfolio-theme", theme);
+        } catch (error) {
+            console.warn("Theme preference could not be saved.");
+        }
+    }
 
-    link.addEventListener("click", () => {
+    // Light theme is default
+    const initialTheme =
+        document.documentElement.getAttribute("data-theme") || "light";
+
+    updateTheme(initialTheme);
+
+    themeToggle.addEventListener("click", function () {
+
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        const newTheme =
+            currentTheme === "light" ? "dark" : "light";
+
+        updateTheme(newTheme);
+
+    });
+
+
+    // =================================
+    // 2. MOBILE NAVIGATION
+    // =================================
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    const navItems = document.querySelectorAll(".nav-link");
+
+    function closeMenu() {
 
         navLinks.classList.remove("open");
+
+        menuToggle.classList.remove("active");
+
         menuToggle.setAttribute("aria-expanded", "false");
 
-    });
-
-});
-
-// 2. HEADER SCROLL EFFECT
-
-const header = document.getElementById("header");
-
-window.addEventListener("scroll", () => {
-
-    if (window.scrollY > 50) {
-        header.classList.add("scrolled");
-    } else {
-        header.classList.remove("scrolled");
+        menuToggle.setAttribute("aria-label", "Open navigation");
     }
 
-});
+    menuToggle.addEventListener("click", function () {
 
-// 3. SCROLL REVEAL ANIMATION
+        const isOpen = navLinks.classList.toggle("open");
 
-const revealElements = document.querySelectorAll(".reveal");
+        menuToggle.classList.toggle("active", isOpen);
 
-const observer = new IntersectionObserver((entries) => {
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-    entries.forEach(entry => {
-
-        if (entry.isIntersecting) {
-
-            entry.target.classList.add("visible");
-
-            observer.unobserve(entry.target);
-
-        }
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
 
     });
 
-}, {
-    threshold: 0.12
-});
+    navItems.forEach(function (link) {
 
-revealElements.forEach(element => {
+        link.addEventListener("click", function () {
+            closeMenu();
+        });
 
-    observer.observe(element);
+    });
 
-});
-
-// 4. ACTIVE NAVIGATION HIGHLIGHT
-
-const sections = document.querySelectorAll("main section[id]");
-
-window.addEventListener("scroll", () => {
-
-    let currentSection = "";
-
-    sections.forEach(section => {
-
-        const sectionTop = section.offsetTop - 150;
-        const sectionBottom = sectionTop + section.offsetHeight;
+    // Close menu when clicking outside
+    document.addEventListener("click", function (event) {
 
         if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionBottom
+            !navLinks.contains(event.target) &&
+            !menuToggle.contains(event.target)
         ) {
-            currentSection = section.getAttribute("id");
+            closeMenu();
         }
 
     });
 
-    navigationLinks.forEach(link => {
+    // Close menu with Escape
+    document.addEventListener("keydown", function (event) {
 
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + currentSection) {
-            link.classList.add("active");
+        if (event.key === "Escape") {
+            closeMenu();
         }
 
     });
 
-});
 
-// 5. BACK TO TOP BUTTON
+    // =================================
+    // 3. ACTIVE NAVIGATION ON SCROLL
+    // =================================
 
-const backToTop = document.getElementById("back-to-top");
+    const sections = document.querySelectorAll("main section[id]");
 
-window.addEventListener("scroll", () => {
+    function updateActiveNavigation() {
 
-    if (window.scrollY > 400) {
-        backToTop.classList.add("show");
-    } else {
-        backToTop.classList.remove("show");
+        let currentSection = "home";
+
+        const scrollPosition = window.scrollY + 150;
+
+        sections.forEach(function (section) {
+
+            if (scrollPosition >= section.offsetTop) {
+                currentSection = section.id;
+            }
+
+        });
+
+        navItems.forEach(function (link) {
+
+            link.classList.remove("active");
+
+            if (link.getAttribute("href") === "#" + currentSection) {
+                link.classList.add("active");
+            }
+
+        });
+
     }
 
-});
 
-backToTop.addEventListener("click", () => {
+    // =================================
+    // 4. SCROLL REVEAL ANIMATIONS
+    // =================================
 
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+
+            function (entries, observer) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+        revealElements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(function (element) {
+            element.classList.add("visible");
+        });
+
+    }
+
+
+    // =================================
+    // 5. BACK TO TOP BUTTON
+    // =================================
+
+    const backToTop = document.getElementById("back-to-top");
+
+    function handleScroll() {
+
+        if (window.scrollY > 400) {
+
+            backToTop.classList.add("show");
+
+        } else {
+
+            backToTop.classList.remove("show");
+
+        }
+
+        updateActiveNavigation();
+
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    backToTop.addEventListener("click", function () {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
     });
 
+
+    // =================================
+    // 6. AUTOMATIC COPYRIGHT YEAR
+    // =================================
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+
+    // =================================
+    // 7. INITIAL PAGE SETUP
+    // =================================
+
+    handleScroll();
+
+    console.log("Omkar Pawar Portfolio Loaded Successfully!");
+
 });
-
-// 6. AUTOMATIC COPYRIGHT YEAR
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-// 7. CONSOLE MESSAGE
-
-console.log("Welcome to Omkar Pawar's Portfolio!");
-console.log("Portfolio website loaded successfully.");

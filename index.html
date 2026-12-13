@@ -5,50 +5,65 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Omkar Pawar - Full Stack Java Developer. Explore my skills, projects, education and experience.">
-
+    <meta name="description" content="Omkar Pawar - Full Stack Java Developer Portfolio">
     <meta name="author" content="Omkar Pawar">
+    <meta name="theme-color" content="#ffffff">
 
     <title>Omkar Pawar | Full Stack Java Developer</title>
 
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        // Apply saved theme before the page renders
+        const savedTheme = localStorage.getItem("portfolio-theme") || "light";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
 </head>
 
 <body>
 
-    <!-- Background decoration -->
     <div class="background-glow glow-one"></div>
     <div class="background-glow glow-two"></div>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <header class="header" id="header">
         <nav class="navbar container">
 
-            <a href="#home" class="logo">
-                OP<span>.</span>
-            </a>
+            <a href="#home" class="logo">OP<span>.</span></a>
 
-            <button class="menu-toggle" id="menu-toggle"
-                    aria-label="Open navigation" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <div class="nav-right">
 
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#education" class="nav-link">Education</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#education" class="nav-link">Education</a></li>
+                    <li><a href="#certificates" class="nav-link">Certificates</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+
+                <button class="theme-toggle" id="theme-toggle"
+                        aria-label="Switch to dark mode"
+                        title="Change theme">
+                    <span id="theme-icon">☾</span>
+                </button>
+
+                <button class="menu-toggle" id="menu-toggle"
+                        aria-label="Open navigation"
+                        aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
 
             <a href="#contact" class="nav-button">Let's Talk ↗</a>
 
@@ -57,7 +72,7 @@
 
     <main>
 
-        <!-- Home Section -->
+        <!-- HOME -->
         <section class="hero section" id="home">
 
             <div class="container hero-container">
@@ -84,6 +99,7 @@
                     </p>
 
                     <div class="hero-buttons">
+
                         <a href="#projects" class="btn btn-primary">
                             Explore My Work <span>↗</span>
                         </a>
@@ -93,6 +109,7 @@
                            download>
                             Download Resume ↓
                         </a>
+
                     </div>
 
                     <div class="social-links">
@@ -127,9 +144,7 @@
                                  alt="Omkar Pawar"
                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
 
-                            <div class="profile-placeholder">
-                                OP
-                            </div>
+                            <div class="profile-placeholder">OP</div>
                         </div>
 
                         <h3>Omkar Pawar</h3>
@@ -138,6 +153,7 @@
                         <div class="profile-divider"></div>
 
                         <div class="profile-details">
+
                             <div>
                                 <span>LOCATION</span>
                                 <strong>India</strong>
@@ -152,6 +168,7 @@
                                 <span>FOCUS</span>
                                 <strong>Web Development</strong>
                             </div>
+
                         </div>
 
                         <div class="floating-tag tag-java">☕ Java</div>
@@ -167,19 +184,25 @@
             <div class="hero-bottom container">
                 <span>SCROLL TO EXPLORE</span>
                 <span class="scroll-line"></span>
-                <span>01 / 07</span>
+                <span>01 / 08</span>
             </div>
 
         </section>
 
-        <!-- About Section -->
+
+        <!-- ABOUT -->
         <section class="section" id="about">
 
             <div class="container">
 
                 <div class="section-heading reveal">
                     <span class="section-tag">01 — ABOUT ME</span>
-                    <h2>Turning ideas into <span class="gradient-text">digital solutions.</span></h2>
+
+                    <h2>
+                        Turning ideas into
+                        <span class="gradient-text">digital solutions.</span>
+                    </h2>
+
                     <p>Get to know me and what I do.</p>
                 </div>
 
@@ -196,10 +219,10 @@
                         </p>
 
                         <p>
-                            I'm interested in full stack development and
-                            enjoy building practical software solutions.
-                            My technical interests include Java, Spring Boot,
-                            frontend development and database management.
+                            I'm interested in full stack development and enjoy
+                            building practical software solutions. My technical
+                            interests include Java, Spring Boot, frontend
+                            development and database management.
                         </p>
 
                         <p>
@@ -209,7 +232,7 @@
                         </p>
 
                         <a href="#contact" class="text-link">
-                            Let's work together <span>↗</span>
+                            Let's work together ↗
                         </a>
 
                     </div>
@@ -244,14 +267,20 @@
 
         </section>
 
-        <!-- Skills Section -->
+
+        <!-- SKILLS -->
         <section class="section section-alt" id="skills">
 
             <div class="container">
 
                 <div class="section-heading reveal">
                     <span class="section-tag">02 — MY SKILLS</span>
-                    <h2>Technologies I <span class="gradient-text">work with.</span></h2>
+
+                    <h2>
+                        Technologies I
+                        <span class="gradient-text">work with.</span>
+                    </h2>
+
                     <p>My technical toolkit and areas of interest.</p>
                 </div>
 
@@ -303,6 +332,7 @@
 
                 <div class="other-skills reveal">
                     <h3>Also familiar with</h3>
+
                     <div class="skill-chips">
                         <span>C</span>
                         <span>C++</span>
@@ -318,14 +348,20 @@
 
         </section>
 
-        <!-- Projects Section -->
+
+        <!-- PROJECTS -->
         <section class="section" id="projects">
 
             <div class="container">
 
                 <div class="section-heading reveal">
                     <span class="section-tag">03 — MY PROJECTS</span>
-                    <h2>Things I've <span class="gradient-text">built.</span></h2>
+
+                    <h2>
+                        Things I've
+                        <span class="gradient-text">built.</span>
+                    </h2>
+
                     <p>A selection of my development work.</p>
                 </div>
 
@@ -360,80 +396,91 @@
                                 <span>HTML/CSS/JS</span>
                             </div>
 
-                            <a href="https://github.com/YOUR_GITHUB_USERNAME"
-                               target="_blank" rel="noopener noreferrer"
+                            <a href="https://github.com/omkarpawar3920"
+                               target="_blank"
+                               rel="noopener noreferrer"
                                class="project-link">
-                                View on GitHub ↗
+                                Explore GitHub ↗
                             </a>
 
                         </div>
 
                     </article>
+
 
                     <article class="project-card reveal">
 
                         <div class="project-preview project-preview-two">
                             <span class="preview-symbol">02.</span>
-                            <span class="preview-label">YOUR NEXT PROJECT</span>
+                            <span class="preview-label">WEB DEVELOPMENT</span>
                         </div>
 
                         <div class="project-content">
 
                             <div class="project-topline">
-                                <span>ADD YOUR TECHNOLOGIES</span>
+                                <span>HTML • CSS • JAVASCRIPT</span>
                                 <span>02</span>
                             </div>
 
-                            <h3>Project Two</h3>
+                            <h3>Student Task Manager</h3>
 
                             <p>
-                                Add your next project description here.
-                                Explain the problem, your solution and
-                                the technologies you used.
+                                A student productivity application for managing
+                                daily tasks, organizing activities and tracking
+                                task completion.
                             </p>
 
                             <div class="project-tags">
-                                <span>Technology</span>
-                                <span>Technology</span>
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
                             </div>
 
-                            <a href="#contact" class="project-link">
-                                More details ↗
+                            <a href="https://github.com/omkarpawar3920"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="project-link">
+                                Explore GitHub ↗
                             </a>
 
                         </div>
 
                     </article>
 
+
                     <article class="project-card reveal">
 
                         <div class="project-preview project-preview-three">
                             <span class="preview-symbol">03.</span>
-                            <span class="preview-label">FUTURE PROJECT</span>
+                            <span class="preview-label">PORTFOLIO WEBSITE</span>
                         </div>
 
                         <div class="project-content">
 
                             <div class="project-topline">
-                                <span>COMING SOON</span>
+                                <span>PERSONAL WEBSITE</span>
                                 <span>03</span>
                             </div>
 
-                            <h3>Project Three</h3>
+                            <h3>Personal Portfolio</h3>
 
                             <p>
-                                Showcase another project here. You can add
-                                screenshots, GitHub links and a live demo
-                                when available.
+                                A responsive personal portfolio showcasing
+                                my technical skills, projects, education
+                                and professional journey.
                             </p>
 
                             <div class="project-tags">
-                                <span>Technology</span>
-                                <span>Technology</span>
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
                             </div>
 
-                            <a href="#contact" class="project-link">
-                                More details ↗
+                            <a href="https://github.com/omkarpawar3920"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="project-link">
+                                Explore GitHub ↗
                             </a>
 
                         </div>
@@ -446,14 +493,20 @@
 
         </section>
 
-        <!-- Experience Section -->
+
+        <!-- EXPERIENCE -->
         <section class="section section-alt" id="experience">
 
             <div class="container">
 
                 <div class="section-heading reveal">
                     <span class="section-tag">04 — EXPERIENCE</span>
-                    <h2>My professional <span class="gradient-text">journey.</span></h2>
+
+                    <h2>
+                        My professional
+                        <span class="gradient-text">journey.</span>
+                    </h2>
+
                     <p>Experience and practical learning.</p>
                 </div>
 
@@ -464,14 +517,17 @@
                         <div class="timeline-dot"></div>
 
                         <div class="timeline-card">
-                            <span class="timeline-date">ADD START AND END DATES</span>
+
+                            <span class="timeline-date">
+                                6-MONTH INTERNSHIP
+                            </span>
+
                             <h3>Internship – ProAzure</h3>
                             <h4>Intern</h4>
 
                             <p>
-                                Add your internship responsibilities,
-                                technologies used and the work you
-                                completed during your internship.
+                                Professional internship experience beginning
+                                in March 2023.
                             </p>
 
                         </div>
@@ -483,7 +539,9 @@
                         <div class="timeline-dot"></div>
 
                         <div class="timeline-card">
+
                             <span class="timeline-date">ONGOING</span>
+
                             <h3>Full Stack Development</h3>
                             <h4>Personal Learning & Projects</h4>
 
@@ -503,14 +561,20 @@
 
         </section>
 
-        <!-- Education Section -->
+
+        <!-- EDUCATION -->
         <section class="section" id="education">
 
             <div class="container">
 
                 <div class="section-heading reveal">
                     <span class="section-tag">05 — EDUCATION</span>
-                    <h2>My academic <span class="gradient-text">background.</span></h2>
+
+                    <h2>
+                        My academic
+                        <span class="gradient-text">background.</span>
+                    </h2>
+
                     <p>The foundation of my technical journey.</p>
                 </div>
 
@@ -519,7 +583,10 @@
                     <div class="education-icon">🎓</div>
 
                     <div class="education-content">
-                        <span class="timeline-date">2024 – 2028 (EXPECTED)</span>
+
+                        <span class="timeline-date">
+                            2024 – 2028 (EXPECTED)
+                        </span>
 
                         <h3>Bachelor of Technology</h3>
 
@@ -530,6 +597,7 @@
                         <span class="education-status">
                             Currently pursuing
                         </span>
+
                     </div>
 
                 </div>
@@ -538,14 +606,20 @@
 
         </section>
 
-        <!-- Certificates Section -->
+
+        <!-- CERTIFICATES -->
         <section class="section section-alt" id="certificates">
 
             <div class="container">
 
                 <div class="section-heading reveal">
                     <span class="section-tag">06 — CERTIFICATIONS</span>
-                    <h2>Learning and <span class="gradient-text">certifications.</span></h2>
+
+                    <h2>
+                        Learning and
+                        <span class="gradient-text">certifications.</span>
+                    </h2>
+
                     <p>Professional courses and certificates.</p>
                 </div>
 
@@ -566,7 +640,8 @@
 
         </section>
 
-        <!-- Contact Section -->
+
+        <!-- CONTACT -->
         <section class="section contact-section" id="contact">
 
             <div class="container">
@@ -575,7 +650,10 @@
 
                     <span class="section-tag">07 — GET IN TOUCH</span>
 
-                    <h2>Have a project in <span class="gradient-text">mind?</span></h2>
+                    <h2>
+                        Have a project in
+                        <span class="gradient-text">mind?</span>
+                    </h2>
 
                     <p>
                         I'm interested in learning, collaborating and
@@ -583,23 +661,23 @@
                         Let's connect!
                     </p>
 
-                    <a href="mailto:YOUR_EMAIL@example.com"
+                    <a href="mailto:omkarpawar3920@gmail.com"
                        class="btn btn-primary contact-button">
                         Say Hello <span>↗</span>
                     </a>
 
                     <div class="contact-details">
 
-                        <a href="mailto:YOUR_EMAIL@example.com">
+                        <a href="mailto:omkarpawar3920@gmail.com">
                             Email ↗
                         </a>
 
-                        <a href="https://github.com/YOUR_GITHUB_USERNAME"
+                        <a href="https://github.com/omkarpawar3920"
                            target="_blank" rel="noopener noreferrer">
                             GitHub ↗
                         </a>
 
-                        <a href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/"
+                        <a href="https://www.linkedin.com/in/omkar-pawar-595428329/"
                            target="_blank" rel="noopener noreferrer">
                             LinkedIn ↗
                         </a>
@@ -614,7 +692,8 @@
 
     </main>
 
-    <!-- Footer -->
+
+    <!-- FOOTER -->
     <footer class="footer">
 
         <div class="container footer-content">
@@ -623,17 +702,22 @@
 
             <p>Designed and developed by Omkar Pawar.</p>
 
-            <p>© <span id="year"></span> Omkar Pawar. All rights reserved.</p>
+            <p>
+                © <span id="year"></span> Omkar Pawar.
+                All rights reserved.
+            </p>
 
         </div>
 
     </footer>
 
-    <!-- Back to top -->
+
+    <!-- BACK TO TOP -->
     <button class="back-to-top" id="back-to-top"
             aria-label="Back to top">
         ↑
     </button>
+
 
     <script src="js/script.js"></script>
 
